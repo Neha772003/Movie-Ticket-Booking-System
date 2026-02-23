@@ -1,0 +1,36 @@
+<!-- templates/booking_success.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h3><i class="bi bi-check-circle-fill"></i> Booking Confirmed!</h3>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="bi bi-ticket-perforated text-success" style="font-size: 3rem;"></i>
+                </div>
+                
+                <h5>Booking Details</h5>
+                <p><strong>Movie:</strong> {{ booking.title }}</p>
+                <p><strong>Theater:</strong> {{ booking.theater_name }}</p>
+                <p><strong>Showtime:</strong> {{ booking.showtime }}</p>
+                <p><strong>Number of Tickets:</strong> {{ booking.num_tickets }}</p>
+                <p><strong>Total Paid:</strong> ₹{{ "%.2f"|format(booking.total_price) }}</p>
+                <p><strong>Booking Reference:</strong> #{{ booking.id }}</p>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    Your tickets have been booked successfully. Please arrive at least 30 minutes before the showtime.
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
